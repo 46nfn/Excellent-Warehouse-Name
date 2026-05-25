@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>详情 - 李伟婵</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="detail.css" />
+</head>
+<body>
+    <div class="detail-page">
+        <div class="detail-header">
+            <a href="javascript:history.back()" class="back-link" id="backLink">← 返回简历</a>
+        </div>
+        <div class="detail-scroll" id="detailScroll">
+            <!-- 由 JS 填充 -->
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <script>
+        const detailData = {
+            about: {
+                title: '💡 关于我 · 补充说明',
+                blocks: [
+                    { heading: '📖 学习理念', content: '坚持终身学习，每天都会花至少 30 分钟阅读技术文章或书籍。善于从实践中总结经验，乐于尝试新技术和新工具。' },
+                    { heading: '🎯 职业目标', content: '希望在工业互联网领域深耕，将物联网与数据分析技能应用到实际场景中，成为一名懂技术、懂业务的复合型人才。' },
+                    { heading: '🌟 自我评价', content: '责任心强，善于团队协作，具备良好的沟通能力和自驱力。面对挑战时能快速学习、灵活应对。' }
+                ]
+            },
+            work: {
+                title: '💼 工作经历 · 补充说明',
+                blocks: [
+                    { heading: '🏆 竞赛经历', content: '全国大学生物联网设计竞赛 — 华南赛区二等奖（2025）\n校级创新创业大赛 — 金奖（2024）' },
+                    { heading: '📋 校内实践', content: '担任学院科技社团技术部干事，组织技术分享会 6 场\n参与校企合作项目，协助完成工业数据采集方案设计' }
+                ]
+            },
+            edu: {
+                title: '🎓 教育背景 · 补充说明',
+                blocks: [
+                    { heading: '📚 主修课程', content: '专业核心：工业互联网概论、工业网络技术、工业数据采集与处理\n计算机相关：Python 程序设计、数据库原理、Web 前端开发\n物联网相关：传感器技术、RFID 原理与应用、嵌入式系统基础' },
+                    { heading: '📊 在校成绩', content: 'GPA 3.6/4.0，专业排名前 15%\n获得校级一等奖学金 1 次' }
+                ]
+            },
+            skills: {
+                title: '🛠️ 技能 · 补充说明',
+                blocks: [
+                    { heading: '🐍 Python', content: '熟悉基础语法、Pandas/NumPy 数据处理、基本爬虫开发' },
+                    { heading: '📊 数据分析', content: '掌握 Excel 高级分析、Python 数据可视化（Matplotlib/Seaborn）' },
+                    { heading: '🌐 物联网', content: '了解传感器原理、MQTT 协议、Arduino 基础开发' },
+                    { heading: '🎨 前端', content: '能独立编写 HTML/CSS 页面，了解响应式布局' },
+                    { heading: '🗄️ 数据库', content: '掌握 SQL 基础查询、MySQL 基本操作' },
+                    { heading: '🔧 工具', content: 'Git 版本控制、VS Code、Postman' }
+                ]
+            },
+            projects: {
+                title: '🚀 项目经验 · 补充说明',
+                blocks: [
+                    { heading: '📌 个人简历网页', content: '纯前端项目，使用 HTML5 语义化标签构建页面结构\nCSS 实现卡片式布局、响应式适配、悬停动效\n支持点击展开/收起详细内容，交互流畅\n适配打印样式，可直接输出纸质简历' },
+                    { heading: '📌 工业数据采集系统', content: '使用 Arduino 采集温湿度传感器数据，通过串口传输到 PC\nPython 读取串口数据并存入 SQLite 数据库\n使用 Matplotlib 绘制实时数据曲线图\n实现数据异常报警功能（阈值可配置）' }
+                ]
+            },
+            life: {
+                title: '🌱 生活剪影 · 补充说明',
+                blocks: [
+                    { heading: '🏸 羽毛球', content: '每周至少打 2 次羽毛球，曾参加校内羽毛球比赛混双项目。运动让我保持精力充沛，也结识了很多志同道合的朋友。' },
+                    { heading: '📷 摄影', content: '喜欢用手机和相机记录城市风景与自然风光。擅长构图和后期调色，偶尔会在社交平台分享摄影作品。' },
+                    { heading: '📚 阅读', content: '年均阅读量 20+ 本，涵盖技术、人文、心理学等领域。最近在读《黑客与画家》和《非暴力沟通》。' }
+                ]
+            }
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const section = params.get('section') || 'about';
+        const data = detailData[section];
+
+        if (data) {
+            let html = `<h2 class="detail-title">${data.title}</h2>`;
+            data.blocks.forEach(b => {
+                const lines = b.content.split('\n').filter(l => l.trim());
+                const paras = lines.map(l => `<p>${l}</p>`).join('');
+                html += `
+                    <div class="detail-block">
+                        <h3>${b.heading}</h3>
+                        ${paras}
+                    </div>
+                `;
+            });
+            document.getElementById('detailContent').innerHTML = html;
+        }
+    </script>
+</body>
+</html>
